@@ -57,6 +57,17 @@ With these settings, RLS performs best up to 32 taps, at a higher computational 
 | 12-bit | 14.58 |
 | 16-bit | 14.55 |
 
+### Synthesis
+Synthesised with Yosys 0.33 to generic logic gates:
+
+| Item | Count |
+|---|---|
+| Flip-flops | 761 |
+| Combinational cells | 7,179 |
+| Multipliers (before gate mapping) | 2 |
+
+Yosys reported no check errors. A zero-delay gate-level simulation of the synthesised netlist matches all 4000 reference samples. Full log: `results/yosys.log`.
+
 ### RTL verification
 The testbench compares the Verilog output with the reference vectors sample by sample (4000 samples, 16-bit).
 
@@ -65,7 +76,7 @@ The testbench compares the Verilog output with the reference vectors sample by s
 ![Output settling as the filter adapts](results/waveform_output.png)
 
 ## Limitations
-- Simulation only; not synthesised or tested on an FPGA.
+- Synthesised to generic gates only;
 - Assumes a separate noise reference that does not contain the wanted signal.
 - Results depend on the chosen step sizes, forgetting factor and simulated noise path.
 

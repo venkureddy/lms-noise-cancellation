@@ -1,0 +1,1348 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog ./rtl/lms_filter.v; hierarchy -check -top lms_filter; synth -top lms_filter; check; stat; write_verilog -noattr results/lms_filter_synth.v' --
+
+1. Executing Verilog-2005 frontend: ./rtl/lms_filter.v
+Parsing Verilog input from `./rtl/lms_filter.v' to AST representation.
+Generating RTLIL representation for module `\lms_filter'.
+Warning: Replacing memory \x with list of registers. See ./rtl/lms_filter.v:47
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \lms_filter
+
+2.2. Analyzing design hierarchy..
+Top module:  \lms_filter
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \lms_filter
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \lms_filter
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$./rtl/lms_filter.v:0$112 in module lms_filter.
+Marked 1 switch rules as full_case in process $proc$./rtl/lms_filter.v:0$112 in module lms_filter.
+Removed 1 dead cases from process $proc$./rtl/lms_filter.v:0$109 in module lms_filter.
+Marked 1 switch rules as full_case in process $proc$./rtl/lms_filter.v:0$109 in module lms_filter.
+Marked 2 switch rules as full_case in process $proc$./rtl/lms_filter.v:0$100 in module lms_filter.
+Removed 1 dead cases from process $proc$./rtl/lms_filter.v:42$30 in module lms_filter.
+Marked 9 switch rules as full_case in process $proc$./rtl/lms_filter.v:42$30 in module lms_filter.
+Removed a total of 3 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 29 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\lms_filter.$proc$./rtl/lms_filter.v:0$112'.
+     1/1: $1$mem2reg_rd$\x$./rtl/lms_filter.v:38$8_DATA[15:0]$114
+Creating decoders for process `\lms_filter.$proc$./rtl/lms_filter.v:0$109'.
+     1/1: $1$mem2reg_rd$\x$./rtl/lms_filter.v:37$7_DATA[15:0]$111
+Creating decoders for process `\lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+     1/2: $2\sat16$func$./rtl/lms_filter.v:39$6.$result[15:0]$108
+     2/2: $1\sat16$func$./rtl/lms_filter.v:39$6.$result[15:0]$106
+Creating decoders for process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+     1/59: $4\sat24$func$./rtl/lms_filter.v:67$5.$result[23:0]$97
+     2/59: $3\sat24$func$./rtl/lms_filter.v:67$5.$result[23:0]$95
+     3/59: $4\sat16$func$./rtl/lms_filter.v:63$4.$result[15:0]$91
+     4/59: $3\sat16$func$./rtl/lms_filter.v:63$4.$result[15:0]$89
+     5/59: $3\i[31:0]
+     6/59: $2\i[31:0]
+     7/59: $2$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$83
+     8/59: $2$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$82
+     9/59: $2$memwr$\w$./rtl/lms_filter.v:67$25_ADDR[31:0]$81
+    10/59: $2\sat24$func$./rtl/lms_filter.v:67$5.v[47:0]$80
+    11/59: $2\sat24$func$./rtl/lms_filter.v:67$5.$result[23:0]$79
+    12/59: $2\sat16$func$./rtl/lms_filter.v:63$4.v[47:0]$78
+    13/59: $2\sat16$func$./rtl/lms_filter.v:63$4.$result[15:0]$77
+    14/59: $1\i[31:0]
+    15/59: $1$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$73
+    16/59: $1$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$72
+    17/59: $1$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$71
+    18/59: $1$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$70
+    19/59: $1$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$69
+    20/59: $1$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$68
+    21/59: $1$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$67
+    22/59: $1$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$66
+    23/59: $1$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$65
+    24/59: $1$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$64
+    25/59: $1$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$63
+    26/59: $1$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$62
+    27/59: $1$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$61
+    28/59: $1$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$60
+    29/59: $1$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$59
+    30/59: $1$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$58
+    31/59: $0\done[0:0]
+    32/59: $1$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$76
+    33/59: $1$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$75
+    34/59: $1$memwr$\w$./rtl/lms_filter.v:67$25_ADDR[31:0]$74
+    35/59: $1\sat24$func$./rtl/lms_filter.v:67$5.v[47:0]$57
+    36/59: $1\sat24$func$./rtl/lms_filter.v:67$5.$result[23:0]$56
+    37/59: $1\sat16$func$./rtl/lms_filter.v:63$4.v[47:0]$55
+    38/59: $1\sat16$func$./rtl/lms_filter.v:63$4.$result[15:0]$54
+    39/59: $0\x[15][15:0]
+    40/59: $0\x[14][15:0]
+    41/59: $0\x[13][15:0]
+    42/59: $0\x[12][15:0]
+    43/59: $0\x[11][15:0]
+    44/59: $0\x[10][15:0]
+    45/59: $0\x[9][15:0]
+    46/59: $0\x[8][15:0]
+    47/59: $0\x[7][15:0]
+    48/59: $0\x[6][15:0]
+    49/59: $0\x[5][15:0]
+    50/59: $0\x[4][15:0]
+    51/59: $0\x[3][15:0]
+    52/59: $0\x[2][15:0]
+    53/59: $0\x[1][15:0]
+    54/59: $0\x[0][15:0]
+    55/59: $0\k[31:0]
+    56/59: $0\acc[47:0]
+    57/59: $0\d_reg[15:0]
+    58/59: $0\state[1:0]
+    59/59: $0\e_out[15:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\lms_filter.$mem2reg_rd$\x$./rtl/lms_filter.v:38$8_DATA' from process `\lms_filter.$proc$./rtl/lms_filter.v:0$112'.
+No latch inferred for signal `\lms_filter.$mem2reg_rd$\x$./rtl/lms_filter.v:37$7_DATA' from process `\lms_filter.$proc$./rtl/lms_filter.v:0$109'.
+No latch inferred for signal `\lms_filter.\sat16$func$./rtl/lms_filter.v:39$3.$result' from process `\lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+No latch inferred for signal `\lms_filter.\sat16$func$./rtl/lms_filter.v:39$6.$result' from process `\lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+No latch inferred for signal `\lms_filter.\sat16$func$./rtl/lms_filter.v:39$6.v' from process `\lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\lms_filter.\e_out' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$585' with positive edge clock.
+Creating register for signal `\lms_filter.\done' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$586' with positive edge clock.
+Creating register for signal `\lms_filter.\state' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$587' with positive edge clock.
+Creating register for signal `\lms_filter.\d_reg' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$588' with positive edge clock.
+Creating register for signal `\lms_filter.\acc' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$589' with positive edge clock.
+Creating register for signal `\lms_filter.\k' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$590' with positive edge clock.
+Creating register for signal `\lms_filter.\i' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$591' with positive edge clock.
+Creating register for signal `\lms_filter.\sat16$func$./rtl/lms_filter.v:63$4.$result' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$592' with positive edge clock.
+Creating register for signal `\lms_filter.\sat16$func$./rtl/lms_filter.v:63$4.v' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$593' with positive edge clock.
+Creating register for signal `\lms_filter.\sat24$func$./rtl/lms_filter.v:67$5.$result' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$594' with positive edge clock.
+Creating register for signal `\lms_filter.\sat24$func$./rtl/lms_filter.v:67$5.v' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$595' with positive edge clock.
+Creating register for signal `\lms_filter.\x[0]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$596' with positive edge clock.
+Creating register for signal `\lms_filter.\x[1]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$597' with positive edge clock.
+Creating register for signal `\lms_filter.\x[2]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$598' with positive edge clock.
+Creating register for signal `\lms_filter.\x[3]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$599' with positive edge clock.
+Creating register for signal `\lms_filter.\x[4]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$600' with positive edge clock.
+Creating register for signal `\lms_filter.\x[5]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$601' with positive edge clock.
+Creating register for signal `\lms_filter.\x[6]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$602' with positive edge clock.
+Creating register for signal `\lms_filter.\x[7]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$603' with positive edge clock.
+Creating register for signal `\lms_filter.\x[8]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$604' with positive edge clock.
+Creating register for signal `\lms_filter.\x[9]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$605' with positive edge clock.
+Creating register for signal `\lms_filter.\x[10]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$606' with positive edge clock.
+Creating register for signal `\lms_filter.\x[11]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$607' with positive edge clock.
+Creating register for signal `\lms_filter.\x[12]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$608' with positive edge clock.
+Creating register for signal `\lms_filter.\x[13]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$609' with positive edge clock.
+Creating register for signal `\lms_filter.\x[14]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$610' with positive edge clock.
+Creating register for signal `\lms_filter.\x[15]' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$611' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$9_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$612' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$10_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$613' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$11_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$614' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$12_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$615' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$13_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$616' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$14_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$617' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$15_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$618' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$16_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$619' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$17_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$620' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$18_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$621' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$19_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$622' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$20_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$21_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$22_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$23_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:47$24_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:67$25_ADDR' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:67$25_DATA' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\lms_filter.$memwr$\w$./rtl/lms_filter.v:67$25_EN' using process `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+  created $dff cell `$procdff$630' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\lms_filter.$proc$./rtl/lms_filter.v:0$112'.
+Removing empty process `lms_filter.$proc$./rtl/lms_filter.v:0$112'.
+Found and cleaned up 1 empty switch in `\lms_filter.$proc$./rtl/lms_filter.v:0$109'.
+Removing empty process `lms_filter.$proc$./rtl/lms_filter.v:0$109'.
+Found and cleaned up 2 empty switches in `\lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+Removing empty process `lms_filter.$proc$./rtl/lms_filter.v:0$100'.
+Found and cleaned up 9 empty switches in `\lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+Removing empty process `lms_filter.$proc$./rtl/lms_filter.v:42$30'.
+Cleaned up 13 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~31 debug messages>
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 63 unused cells and 260 unused wires.
+<suppressed ~67 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module lms_filter...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~162 debug messages>
+Removed a total of 54 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$153.
+    dead port 1/2 on $mux $procmux$162.
+    dead port 2/2 on $mux $procmux$164.
+    dead port 1/2 on $mux $procmux$167.
+    dead port 2/2 on $mux $procmux$172.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$182.
+    dead port 2/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$187.
+    dead port 2/2 on $mux $procmux$193.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 1/2 on $mux $procmux$223.
+    dead port 1/2 on $mux $procmux$228.
+    dead port 1/2 on $mux $procmux$233.
+Removed 14 multiplexer ports.
+<suppressed ~44 debug messages>
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+    Consolidated identical input bits for $pmux cell $procmux$217:
+      Old ports: A=24'x, B=96'000000000000000000000000000000000000000000000000000000000000000000000000111111111111111111111111, Y=$procmux$217_Y
+      New ports: A=1'x, B=4'0001, Y=$procmux$217_Y [0]
+      New connections: $procmux$217_Y [23:1] = { $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] $procmux$217_Y [0] }
+    New ctrl vector for $pmux cell $procmux$217: { $auto$opt_reduce.cc:134:opt_pmux$649 $procmux$165_CMP }
+    Consolidated identical input bits for $mux cell $procmux$271:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] $0$memwr$\w$./rtl/lms_filter.v:47$24_EN[23:0]$50 [0] }
+    Consolidated identical input bits for $mux cell $procmux$274:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] $0$memwr$\w$./rtl/lms_filter.v:47$23_EN[23:0]$49 [0] }
+    Consolidated identical input bits for $mux cell $procmux$277:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] $0$memwr$\w$./rtl/lms_filter.v:47$22_EN[23:0]$48 [0] }
+    Consolidated identical input bits for $mux cell $procmux$280:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] $0$memwr$\w$./rtl/lms_filter.v:47$21_EN[23:0]$47 [0] }
+    Consolidated identical input bits for $mux cell $procmux$283:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] $0$memwr$\w$./rtl/lms_filter.v:47$20_EN[23:0]$46 [0] }
+    Consolidated identical input bits for $mux cell $procmux$286:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] $0$memwr$\w$./rtl/lms_filter.v:47$19_EN[23:0]$45 [0] }
+    Consolidated identical input bits for $mux cell $procmux$289:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] $0$memwr$\w$./rtl/lms_filter.v:47$18_EN[23:0]$44 [0] }
+    Consolidated identical input bits for $mux cell $procmux$292:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] $0$memwr$\w$./rtl/lms_filter.v:47$17_EN[23:0]$43 [0] }
+    Consolidated identical input bits for $mux cell $procmux$295:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] $0$memwr$\w$./rtl/lms_filter.v:47$16_EN[23:0]$42 [0] }
+    Consolidated identical input bits for $mux cell $procmux$298:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] $0$memwr$\w$./rtl/lms_filter.v:47$15_EN[23:0]$41 [0] }
+    Consolidated identical input bits for $mux cell $procmux$301:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] $0$memwr$\w$./rtl/lms_filter.v:47$14_EN[23:0]$40 [0] }
+    Consolidated identical input bits for $mux cell $procmux$304:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] $0$memwr$\w$./rtl/lms_filter.v:47$13_EN[23:0]$39 [0] }
+    Consolidated identical input bits for $mux cell $procmux$307:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] $0$memwr$\w$./rtl/lms_filter.v:47$12_EN[23:0]$38 [0] }
+    Consolidated identical input bits for $mux cell $procmux$310:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] $0$memwr$\w$./rtl/lms_filter.v:47$11_EN[23:0]$37 [0] }
+    Consolidated identical input bits for $mux cell $procmux$313:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] $0$memwr$\w$./rtl/lms_filter.v:47$10_EN[23:0]$36 [0] }
+    Consolidated identical input bits for $mux cell $procmux$316:
+      Old ports: A=24'000000000000000000000000, B=24'111111111111111111111111, Y=$0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] $0$memwr$\w$./rtl/lms_filter.v:47$9_EN[23:0]$35 [0] }
+  Optimizing cells in module \lms_filter.
+    Consolidated identical input bits for $mux cell $procmux$327:
+      Old ports: A=$2$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$83, B=24'000000000000000000000000, Y=$0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53
+      New ports: A=$procmux$217_Y [0], B=1'0, Y=$0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0]
+      New connections: $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [23:1] = { $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] $0$memwr$\w$./rtl/lms_filter.v:67$25_EN[23:0]$53 [0] }
+  Optimizing cells in module \lms_filter.
+Performed a total of 19 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+    New ctrl vector for $pmux cell $procmux$526: { $procmux$221_CMP $procmux$185_CMP $auto$opt_reduce.cc:134:opt_pmux$651 }
+  Optimizing cells in module \lms_filter.
+Performed a total of 1 changes.
+
+3.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.6.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+3.6.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.6.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.6.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.6.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.6.23. Finished OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register lms_filter.state.
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\lms_filter'.
+  found $dff cell for state register: $procdff$587
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $procmux$165_CMP
+  found ctrl input: $procmux$185_CMP
+  found ctrl input: $procmux$220_CMP
+  found ctrl input: $procmux$221_CMP
+  found ctrl input: $eq$./rtl/lms_filter.v:59$85_Y
+  found state code: 2'00
+  found state code: 2'11
+  found state code: 2'10
+  found ctrl input: \start
+  found state code: 2'01
+  found ctrl output: $procmux$165_CMP
+  found ctrl output: $procmux$185_CMP
+  found ctrl output: $procmux$220_CMP
+  found ctrl output: $procmux$221_CMP
+  ctrl inputs: { $eq$./rtl/lms_filter.v:59$85_Y \start \rst }
+  ctrl outputs: { $procmux$221_CMP $procmux$220_CMP $procmux$185_CMP $procmux$165_CMP $0\state[1:0] }
+  transition:       2'00 3'-00 ->       2'00 6'100000
+  transition:       2'00 3'-10 ->       2'01 6'100001
+  transition:       2'00 3'--1 ->       2'00 6'100000
+  transition:       2'10 3'--0 ->       2'11 6'001011
+  transition:       2'10 3'--1 ->       2'00 6'001000
+  transition:       2'01 3'0-0 ->       2'01 6'010001
+  transition:       2'01 3'1-0 ->       2'10 6'010010
+  transition:       2'01 3'--1 ->       2'00 6'010000
+  transition:       2'11 3'0-0 ->       2'11 6'000111
+  transition:       2'11 3'1-0 ->       2'00 6'000100
+  transition:       2'11 3'--1 ->       2'00 6'000100
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$652' from module `\lms_filter'.
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 10 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$652' from module `\lms_filter'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$652' from module `\lms_filter' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$652' from module `lms_filter':
+-------------------------------------
+
+  Information on FSM $fsm$\state$652 (\state):
+
+  Number of input signals:    3
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: \start
+    2: $eq$./rtl/lms_filter.v:59$85_Y
+
+  Output signals:
+    0: $procmux$165_CMP
+    1: $procmux$185_CMP
+    2: $procmux$220_CMP
+    3: $procmux$221_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'-00   ->     0 4'1000
+      1:     0 3'--1   ->     0 4'1000
+      2:     0 3'-10   ->     2 4'1000
+      3:     1 3'--1   ->     0 4'0010
+      4:     1 3'--0   ->     3 4'0010
+      5:     2 3'--1   ->     0 4'0100
+      6:     2 3'1-0   ->     1 4'0100
+      7:     2 3'0-0   ->     2 4'0100
+      8:     3 3'1-0   ->     0 4'0001
+      9:     3 3'--1   ->     0 4'0001
+     10:     3 3'0-0   ->     3 4'0001
+
+-------------------------------------
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$652' from module `\lms_filter'.
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~5 debug messages>
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$611 ($dff) from module lms_filter (D = $procmux$353_Y, Q = \x[15], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$695 ($sdff) from module lms_filter (D = \x[14], Q = \x[15]).
+Adding SRST signal on $procdff$610 ($dff) from module lms_filter (D = $procmux$364_Y, Q = \x[14], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$699 ($sdff) from module lms_filter (D = \x[13], Q = \x[14]).
+Adding SRST signal on $procdff$609 ($dff) from module lms_filter (D = $procmux$375_Y, Q = \x[13], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$703 ($sdff) from module lms_filter (D = \x[12], Q = \x[13]).
+Adding SRST signal on $procdff$608 ($dff) from module lms_filter (D = $procmux$386_Y, Q = \x[12], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$707 ($sdff) from module lms_filter (D = \x[11], Q = \x[12]).
+Adding SRST signal on $procdff$607 ($dff) from module lms_filter (D = $procmux$397_Y, Q = \x[11], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$711 ($sdff) from module lms_filter (D = \x[10], Q = \x[11]).
+Adding SRST signal on $procdff$606 ($dff) from module lms_filter (D = $procmux$408_Y, Q = \x[10], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$715 ($sdff) from module lms_filter (D = \x[9], Q = \x[10]).
+Adding SRST signal on $procdff$605 ($dff) from module lms_filter (D = $procmux$419_Y, Q = \x[9], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$719 ($sdff) from module lms_filter (D = \x[8], Q = \x[9]).
+Adding SRST signal on $procdff$604 ($dff) from module lms_filter (D = $procmux$430_Y, Q = \x[8], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$723 ($sdff) from module lms_filter (D = \x[7], Q = \x[8]).
+Adding SRST signal on $procdff$603 ($dff) from module lms_filter (D = $procmux$441_Y, Q = \x[7], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$727 ($sdff) from module lms_filter (D = \x[6], Q = \x[7]).
+Adding SRST signal on $procdff$602 ($dff) from module lms_filter (D = $procmux$452_Y, Q = \x[6], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$731 ($sdff) from module lms_filter (D = \x[5], Q = \x[6]).
+Adding SRST signal on $procdff$601 ($dff) from module lms_filter (D = $procmux$463_Y, Q = \x[5], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$735 ($sdff) from module lms_filter (D = \x[4], Q = \x[5]).
+Adding SRST signal on $procdff$600 ($dff) from module lms_filter (D = $procmux$474_Y, Q = \x[4], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$739 ($sdff) from module lms_filter (D = \x[3], Q = \x[4]).
+Adding SRST signal on $procdff$599 ($dff) from module lms_filter (D = $procmux$485_Y, Q = \x[3], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$743 ($sdff) from module lms_filter (D = \x[2], Q = \x[3]).
+Adding SRST signal on $procdff$598 ($dff) from module lms_filter (D = $procmux$496_Y, Q = \x[2], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$747 ($sdff) from module lms_filter (D = \x[1], Q = \x[2]).
+Adding SRST signal on $procdff$597 ($dff) from module lms_filter (D = $procmux$507_Y, Q = \x[1], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$751 ($sdff) from module lms_filter (D = \x[0], Q = \x[1]).
+Adding SRST signal on $procdff$596 ($dff) from module lms_filter (D = $procmux$518_Y, Q = \x[0], rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$755 ($sdff) from module lms_filter (D = \x_in, Q = \x[0]).
+Adding SRST signal on $procdff$590 ($dff) from module lms_filter (D = $procmux$526_Y, Q = \k, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$759 ($sdff) from module lms_filter (D = $procmux$526_Y, Q = \k).
+Adding SRST signal on $procdff$589 ($dff) from module lms_filter (D = $procmux$542_Y, Q = \acc, rval = 48'000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$769 ($sdff) from module lms_filter (D = $procmux$542_Y, Q = \acc).
+Adding SRST signal on $procdff$588 ($dff) from module lms_filter (D = $procmux$557_Y, Q = \d_reg, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$777 ($sdff) from module lms_filter (D = \d_in, Q = \d_reg).
+Adding SRST signal on $procdff$586 ($dff) from module lms_filter (D = $procmux$319_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $procdff$585 ($dff) from module lms_filter (D = $procmux$580_Y, Q = \e_out, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$786 ($sdff) from module lms_filter (D = $3\sat16$func$./rtl/lms_filter.v:63$4.$result[15:0]$89, Q = \e_out).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 57 unused cells and 67 unused wires.
+<suppressed ~58 debug messages>
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~2 debug messages>
+
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~51 debug messages>
+Removed a total of 17 cells.
+
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+3.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.8.23. Finished OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$631 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$632 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$633 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$634 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$635 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$636 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$637 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$638 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$639 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$640 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$641 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$642 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$643 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$644 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$645 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$646 (w).
+Removed top 28 address bits (of 32) from memory init port lms_filter.$auto$proc_memwr.cc:45:proc_memwr$647 (w).
+Removed top 28 address bits (of 32) from memory read port lms_filter.$memrd$\w$./rtl/lms_filter.v:37$26 (w).
+Removed top 27 bits (of 32) from port B of cell lms_filter.$eq$./rtl/lms_filter.v:59$85 ($eq).
+Removed top 30 bits (of 32) from port B of cell lms_filter.$add$./rtl/lms_filter.v:60$86 ($add).
+Removed top 31 bits (of 48) from port Y of cell lms_filter.$sub$./rtl/lms_filter.v:63$87 ($sub).
+Removed top 31 bits (of 48) from port A of cell lms_filter.$gt$./rtl/lms_filter.v:26$88 ($gt).
+Removed top 32 bits (of 48) from port B of cell lms_filter.$gt$./rtl/lms_filter.v:26$88 ($gt).
+Removed top 31 bits (of 48) from port A of cell lms_filter.$lt$./rtl/lms_filter.v:27$90 ($lt).
+Removed top 32 bits (of 48) from port B of cell lms_filter.$lt$./rtl/lms_filter.v:27$90 ($lt).
+Removed top 27 bits (of 48) from port B of cell lms_filter.$add$./rtl/lms_filter.v:67$93 ($add).
+Removed top 23 bits (of 48) from port Y of cell lms_filter.$add$./rtl/lms_filter.v:67$93 ($add).
+Removed top 23 bits (of 48) from port A of cell lms_filter.$gt$./rtl/lms_filter.v:32$94 ($gt).
+Removed top 24 bits (of 48) from port B of cell lms_filter.$gt$./rtl/lms_filter.v:32$94 ($gt).
+Removed top 23 bits (of 48) from port A of cell lms_filter.$lt$./rtl/lms_filter.v:33$96 ($lt).
+Removed top 24 bits (of 48) from port B of cell lms_filter.$lt$./rtl/lms_filter.v:33$96 ($lt).
+Removed top 23 bits (of 48) from port A of cell lms_filter.$gt$./rtl/lms_filter.v:26$105 ($gt).
+Removed top 32 bits (of 48) from port B of cell lms_filter.$gt$./rtl/lms_filter.v:26$105 ($gt).
+Removed top 23 bits (of 48) from port A of cell lms_filter.$lt$./rtl/lms_filter.v:27$107 ($lt).
+Removed top 32 bits (of 48) from port B of cell lms_filter.$lt$./rtl/lms_filter.v:27$107 ($lt).
+Removed top 1 bits (of 4) from port B of cell lms_filter.$procmux$124_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell lms_filter.$procmux$125_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell lms_filter.$procmux$126_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell lms_filter.$procmux$127_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell lms_filter.$procmux$128_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell lms_filter.$procmux$129_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell lms_filter.$procmux$130_CMP0 ($eq).
+Removed top 28 bits (of 32) from mux cell lms_filter.$procmux$333 ($mux).
+Removed top 28 bits (of 32) from mux cell lms_filter.$procmux$230 ($mux).
+Removed top 28 bits (of 32) from wire lms_filter.$0$memwr$\w$./rtl/lms_filter.v:67$25_ADDR[31:0]$51.
+Removed top 28 bits (of 32) from wire lms_filter.$2$memwr$\w$./rtl/lms_filter.v:67$25_ADDR[31:0]$81.
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module lms_filter:
+  creating $macc model for $add$./rtl/lms_filter.v:58$84 ($add).
+  creating $macc model for $add$./rtl/lms_filter.v:60$86 ($add).
+  creating $macc model for $add$./rtl/lms_filter.v:67$93 ($add).
+  creating $macc model for $mul$./rtl/lms_filter.v:37$27 ($mul).
+  creating $macc model for $mul$./rtl/lms_filter.v:38$28 ($mul).
+  creating $macc model for $sub$./rtl/lms_filter.v:63$87 ($sub).
+  merging $macc model for $mul$./rtl/lms_filter.v:37$27 into $add$./rtl/lms_filter.v:58$84.
+  creating $alu model for $macc $sub$./rtl/lms_filter.v:63$87.
+  creating $alu model for $macc $add$./rtl/lms_filter.v:67$93.
+  creating $alu model for $macc $add$./rtl/lms_filter.v:60$86.
+  creating $macc cell for $mul$./rtl/lms_filter.v:38$28: $auto$alumacc.cc:365:replace_macc$790
+  creating $macc cell for $add$./rtl/lms_filter.v:58$84: $auto$alumacc.cc:365:replace_macc$791
+  creating $alu model for $gt$./rtl/lms_filter.v:26$105 ($gt): new $alu
+  creating $alu model for $gt$./rtl/lms_filter.v:26$88 ($gt): new $alu
+  creating $alu model for $gt$./rtl/lms_filter.v:32$94 ($gt): new $alu
+  creating $alu model for $lt$./rtl/lms_filter.v:27$107 ($lt): new $alu
+  creating $alu model for $lt$./rtl/lms_filter.v:27$90 ($lt): new $alu
+  creating $alu model for $lt$./rtl/lms_filter.v:33$96 ($lt): new $alu
+  creating $alu cell for $lt$./rtl/lms_filter.v:33$96: $auto$alumacc.cc:485:replace_alu$798
+  creating $alu cell for $lt$./rtl/lms_filter.v:27$90: $auto$alumacc.cc:485:replace_alu$811
+  creating $alu cell for $lt$./rtl/lms_filter.v:27$107: $auto$alumacc.cc:485:replace_alu$824
+  creating $alu cell for $gt$./rtl/lms_filter.v:32$94: $auto$alumacc.cc:485:replace_alu$837
+  creating $alu cell for $gt$./rtl/lms_filter.v:26$88: $auto$alumacc.cc:485:replace_alu$844
+  creating $alu cell for $gt$./rtl/lms_filter.v:26$105: $auto$alumacc.cc:485:replace_alu$851
+  creating $alu cell for $add$./rtl/lms_filter.v:60$86: $auto$alumacc.cc:485:replace_alu$858
+  creating $alu cell for $add$./rtl/lms_filter.v:67$93: $auto$alumacc.cc:485:replace_alu$861
+  creating $alu cell for $sub$./rtl/lms_filter.v:63$87: $auto$alumacc.cc:485:replace_alu$864
+  created 9 $alu and 2 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+Found 2 cells in module lms_filter that may be considered for resource sharing.
+  Analyzing resource sharing options for $mul$./rtl/lms_filter.v:37$27 ($mul):
+    Found cell that is never activated: $mul$./rtl/lms_filter.v:37$27
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $memrd$\w$./rtl/lms_filter.v:37$26 ($memrd):
+    Found 4 activation_patterns using ctrl signal { $auto$rtlil.cc:2401:Not$810 \state [3:2] $auto$rtlil.cc:2433:Xor$843 \rst }.
+    No candidates found.
+Removing 1 cells in module lms_filter:
+  Removing cell $mul$./rtl/lms_filter.v:37$27 ($mul).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~3 debug messages>
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 3 unused cells and 9 unused wires.
+<suppressed ~4 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~10 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.14.16. Finished OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 120 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing lms_filter.w write port 0.
+  Analyzing lms_filter.w write port 1.
+  Analyzing lms_filter.w write port 2.
+  Analyzing lms_filter.w write port 3.
+  Analyzing lms_filter.w write port 4.
+  Analyzing lms_filter.w write port 5.
+  Analyzing lms_filter.w write port 6.
+  Analyzing lms_filter.w write port 7.
+  Analyzing lms_filter.w write port 8.
+  Analyzing lms_filter.w write port 9.
+  Analyzing lms_filter.w write port 10.
+  Analyzing lms_filter.w write port 11.
+  Analyzing lms_filter.w write port 12.
+  Analyzing lms_filter.w write port 13.
+  Analyzing lms_filter.w write port 14.
+  Analyzing lms_filter.w write port 15.
+  Analyzing lms_filter.w write port 16.
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\w'[0] in module `\lms_filter': no output FF found.
+Checking read port address `\w'[0] in module `\lms_filter': merged address FF to cell.
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory lms_filter.w by address:
+  Merging ports 0, 1 (address 4'0000).
+  Merging ports 0, 2 (address 4'0000).
+  Merging ports 0, 3 (address 4'0000).
+  Merging ports 0, 4 (address 4'0000).
+  Merging ports 0, 5 (address 4'0000).
+  Merging ports 0, 6 (address 4'0000).
+  Merging ports 0, 7 (address 4'0000).
+  Merging ports 0, 8 (address 4'0000).
+  Merging ports 10, 11 (address 4'1010).
+  Merging ports 12, 13 (address 4'1100).
+  Merging ports 12, 14 (address 4'1100).
+  Merging ports 12, 15 (address 4'1100).
+Consolidating write ports of memory lms_filter.w by address:
+  Merging ports 1, 2 (address 4'1001).
+  Merging ports 1, 3 (address 4'1000).
+Consolidating write ports of memory lms_filter.w by address:
+Consolidating write ports of memory lms_filter.w using sat-based resource sharing:
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~16 debug messages>
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 55 unused cells and 65 unused wires.
+<suppressed ~56 debug messages>
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \w in module \lms_filter:
+  created 16 $dff cells and 0 static cells of width 24.
+Extracted addr FF from read port 0 of lms_filter.w: $\w$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 48 write mux blocks.
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~59 debug messages>
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+    New ctrl vector for $pmux cell $procmux$526: $auto$opt_reduce.cc:134:opt_pmux$651
+  Optimizing cells in module \lms_filter.
+Performed a total of 1 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $\w$rdreg[0] ($dff) from module lms_filter (D = $auto$rtlil.cc:2498:Mux$870, Q = $\w$rdreg[0]$q, rval = 4'0000).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 1 unused cells and 88 unused wires.
+<suppressed ~2 debug messages>
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.19.14. Executing OPT_SHARE pass.
+
+3.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\w[9]$997 ($dff) from module lms_filter (D = $memory\w$wrmux[9][2][0]$y$1231, Q = \w[9]).
+Adding EN signal on $memory\w[8]$995 ($dff) from module lms_filter (D = $memory\w$wrmux[8][2][0]$y$1217, Q = \w[8]).
+Adding EN signal on $memory\w[7]$993 ($dff) from module lms_filter (D = $memory\w$wrmux[7][2][0]$y$1197, Q = \w[7]).
+Adding EN signal on $memory\w[6]$991 ($dff) from module lms_filter (D = $memory\w$wrmux[6][2][0]$y$1183, Q = \w[6]).
+Adding EN signal on $memory\w[5]$989 ($dff) from module lms_filter (D = $memory\w$wrmux[5][2][0]$y$1169, Q = \w[5]).
+Adding EN signal on $memory\w[4]$987 ($dff) from module lms_filter (D = $memory\w$wrmux[4][2][0]$y$1155, Q = \w[4]).
+Adding EN signal on $memory\w[3]$985 ($dff) from module lms_filter (D = $memory\w$wrmux[3][2][0]$y$1137, Q = \w[3]).
+Adding EN signal on $memory\w[2]$983 ($dff) from module lms_filter (D = $memory\w$wrmux[2][2][0]$y$1121, Q = \w[2]).
+Adding EN signal on $memory\w[1]$981 ($dff) from module lms_filter (D = $memory\w$wrmux[1][2][0]$y$1103, Q = \w[1]).
+Adding EN signal on $memory\w[15]$1009 ($dff) from module lms_filter (D = $memory\w$wrmux[15][2][0]$y$1317, Q = \w[15]).
+Adding EN signal on $memory\w[14]$1007 ($dff) from module lms_filter (D = $memory\w$wrmux[14][2][0]$y$1303, Q = \w[14]).
+Adding EN signal on $memory\w[13]$1005 ($dff) from module lms_filter (D = $memory\w$wrmux[13][2][0]$y$1289, Q = \w[13]).
+Adding EN signal on $memory\w[12]$1003 ($dff) from module lms_filter (D = $memory\w$wrmux[12][2][0]$y$1275, Q = \w[12]).
+Adding EN signal on $memory\w[11]$1001 ($dff) from module lms_filter (D = $memory\w$wrmux[11][2][0]$y$1259, Q = \w[11]).
+Adding EN signal on $memory\w[10]$999 ($dff) from module lms_filter (D = $memory\w$wrmux[10][2][0]$y$1245, Q = \w[10]).
+Adding EN signal on $memory\w[0]$979 ($dff) from module lms_filter (D = $memory\w$wrmux[0][2][0]$y$1085, Q = \w[0]).
+
+3.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~32 debug messages>
+
+3.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~25 debug messages>
+
+3.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.19.22. Executing OPT_SHARE pass.
+
+3.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:266:slice$1364 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[0], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1361 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[10], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1358 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[11], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1355 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[12], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1352 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[13], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1349 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[14], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1346 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[15], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1343 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[1], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1340 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[2], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1337 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[3], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1334 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[4], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1331 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[5], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1328 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[6], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1325 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[7], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1322 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[8], rval = 24'000000000000000000000000).
+Adding SRST signal on $auto$ff.cc:266:slice$1319 ($dffe) from module lms_filter (D = $0$memwr$\w$./rtl/lms_filter.v:67$25_DATA[23:0]$52, Q = \w[9], rval = 24'000000000000000000000000).
+
+3.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 16 unused cells and 32 unused wires.
+<suppressed ~17 debug messages>
+
+3.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \lms_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+3.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \lms_filter.
+Performed a total of 0 changes.
+
+3.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+Removed a total of 0 cells.
+
+3.19.30. Executing OPT_SHARE pass.
+
+3.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+
+3.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+
+3.19.34. Finished OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc.
+  add \acc (48 bits, signed)
+  add $memrd$\w$./rtl/lms_filter.v:37$26_DATA * $0$mem2reg_rd$\x$./rtl/lms_filter.v:37$7_DATA[15:0]$110 (24x16 bits, signed)
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $mux.
+  add \e_out * $0$mem2reg_rd$\x$./rtl/lms_filter.v:37$7_DATA[15:0]$110 (16x16 bits, signed)
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$6f2de11627a2a8efe3303f872e770714078c03c9\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffce.
+Using template $paramod$18182f1e6654f3565ccaca8ae55e911ad72397ee\_90_alu for cells of type $alu.
+Using template $paramod$f10382d3bcfce949e2806d388eb738d79264c5c1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$2470b7ea32c975a55c3ab8b283381b72d09e16d3\_90_alu for cells of type $alu.
+Using template $paramod$0cf90cc92a8a726f7480da3c1dd521ff92701be4\_90_alu for cells of type $alu.
+Using template $paramod$230414e68c147be2fdbace59b0da7e0ad938f7eb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$6412f7f13655de512a17af2c71a87b50b4a57324\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$e85bcdd999a9f7e1064fcb77207041270947b77a\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$f7563c41b2ed8aef078bf1271e014e58c562dc66\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000110000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$88aad6f8473fb7e4e5fbfb8335ddebad03429eaa\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000110000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2592 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~2548 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~4569 debug messages>
+Removed a total of 1523 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 323 unused cells and 1158 unused wires.
+<suppressed ~324 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing ABC pass (technology mapping using ABC).
+
+3.22.1. Extracting gate netlist of module `\lms_filter' to `<abc-temp-dir>/input.blif'..
+Extracted 6831 gates and 7595 wires to a netlist network with 762 inputs and 165 outputs.
+
+3.22.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      384
+ABC RESULTS:               AND cells:       52
+ABC RESULTS:               NOT cells:      562
+ABC RESULTS:             ORNOT cells:      283
+ABC RESULTS:              XNOR cells:      697
+ABC RESULTS:               NOR cells:      614
+ABC RESULTS:              NAND cells:      118
+ABC RESULTS:                OR cells:     1099
+ABC RESULTS:               XOR cells:     1128
+ABC RESULTS:            ANDNOT cells:     2250
+ABC RESULTS:        internal signals:     6668
+ABC RESULTS:           input signals:      762
+ABC RESULTS:          output signals:      165
+Removing temp directory.
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module lms_filter.
+<suppressed ~362 debug messages>
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\lms_filter'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \lms_filter..
+Removed 5 unused cells and 1667 unused wires.
+<suppressed ~7 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing HIERARCHY pass (managing design hierarchy).
+
+3.24.1. Analyzing design hierarchy..
+Top module:  \lms_filter
+
+3.24.2. Analyzing design hierarchy..
+Top module:  \lms_filter
+Removed 0 unused modules.
+
+3.25. Printing statistics.
+
+=== lms_filter ===
+
+   Number of wires:               7189
+   Number of wire bits:           8143
+   Number of public wires:          47
+   Number of public wire bits:     960
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7940
+     $_ANDNOT_                    2250
+     $_AND_                         49
+     $_DFF_P_                        4
+     $_MUX_                        384
+     $_NAND_                       118
+     $_NOR_                        614
+     $_NOT_                        557
+     $_ORNOT_                      283
+     $_OR_                        1099
+     $_SDFFCE_PN0P_                384
+     $_SDFFE_PP0P_                 368
+     $_SDFF_PN0_                     1
+     $_SDFF_PP0_                     4
+     $_XNOR_                       697
+     $_XOR_                       1128
+
+3.26. Executing CHECK pass (checking for obvious problems).
+Checking module lms_filter...
+Found and reported 0 problems.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module lms_filter...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== lms_filter ===
+
+   Number of wires:               7189
+   Number of wire bits:           8143
+   Number of public wires:          47
+   Number of public wire bits:     960
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7940
+     $_ANDNOT_                    2250
+     $_AND_                         49
+     $_DFF_P_                        4
+     $_MUX_                        384
+     $_NAND_                       118
+     $_NOR_                        614
+     $_NOT_                        557
+     $_ORNOT_                      283
+     $_OR_                        1099
+     $_SDFFCE_PN0P_                384
+     $_SDFFE_PP0P_                 368
+     $_SDFF_PN0_                     1
+     $_SDFF_PP0_                     4
+     $_XNOR_                       697
+     $_XOR_                       1128
+
+6. Executing Verilog backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Dumping module `\lms_filter'.
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: a2444f55e6, CPU: user 1.97s system 0.03s, MEM: 47.14 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 20% 33x opt_expr (0 sec), 18% 1x abc (0 sec), ...
